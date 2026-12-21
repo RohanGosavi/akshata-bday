@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family birthday card</title>
+<meta name="claude:search" content="A shared birthday card with a love and family theme and a collage of eight photos on its cover, that a whole family signs together from their phones. Each person enters their name, writes a message, and the name is added under the note automatically. The card tilts in 3D, and inside a 3D pop-up of hearts and a cake stands up and can be dragged to turn. An Encore button replays the pop-up with a shower of hearts and love emojis. The pop-up and heading stay fixed at the top and the Sign, Encore and Close buttons at the bottom, and only the list of notes scrolls between them. Also called a group card, e-card or greeting card.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Nunito:wght@500;700;800&family=Kalam:wght@400;700&family=Caveat:wght@500;700&family=Patrick+Hand&family=Indie+Flower&family=Shadows+Into+Light&display=swap">
+<style>
+/* Plan: one visual world, a wine-red evening with a blush paper card. Phone first: one column,
+   the card in the middle, a thumb-reach dock at the bottom. Boldness lives in the hearts; the rest stays quiet. */
+:root{color-scheme:light;--wine:#4a0d22;--wine2:#6d1533;--rose:#c8234f;--blush:#fbdfe3;--paper:#fff8f3;--ink:#3a1320;--gold:#dcae56;--muted:#8d5f6c;
+  --display:Gloock,Georgia,"Times New Roman",serif;--ui:Nunito,"Trebuchet MS",system-ui,sans-serif;--hand:Kalam,"Comic Sans MS",cursive}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--wine2),var(--wine) 70%) fixed var(--wine);color:var(--paper);font:500 16px/1.45 var(--ui);-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+.btn{min-height:50px;padding:0 22px;border-radius:99px;font-weight:800;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn.main{background:linear-gradient(#f6d489,var(--gold));color:#3b1a05;box-shadow:0 6px 20px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn.soft{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:var(--paper)}
+.btn.rose{background:var(--rose);color:#fff}
+.btn.line{border:1.5px solid #e6c3ca;color:var(--ink);background:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#cover{height:100%;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:28px 20px 34px}
+.stage{perspective:1500px;width:min(330px,82vw,calc((100dvh - 210px)*.714));aspect-ratio:5/7;position:relative}
+.tilt{position:absolute;inset:0;transform-style:preserve-3d;animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotateY(-14deg) rotateX(4deg)}to{transform:rotateY(14deg) rotateX(-2deg)}}
+.opening .tilt{animation-play-state:paused}
+.leaf{position:absolute;inset:0;border-radius:14px}
+.under{transform:translateZ(-4px)}
+.front{transform-style:preserve-3d}
+.front>*{backface-visibility:hidden}
+.pics svg{transform:translateZ(24px);filter:drop-shadow(0 6px 5px rgba(74,13,34,.3))}
+.front>div{transform:translateZ(18px)}
+.front>small{transform:translateZ(10px)}
+.under{background:var(--paper);color:var(--muted);display:grid;place-items:center;text-align:center;font:400 24px/1.3 var(--hand);padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.front{background:linear-gradient(160deg,#fde9ec,var(--blush) 55%,#f6c9d1);color:var(--ink);transform-origin:left center;transition:transform .85s cubic-bezier(.6,.05,.3,1),opacity .5s .45s;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:26px 18px 24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.45);border:1px solid #fff;backface-visibility:hidden}
+.front::after{content:"";position:absolute;inset:9px;border:1.5px solid var(--gold);border-radius:8px;pointer-events:none}
+.opening .front{transform:rotateY(-112deg);opacity:0}
+.front small{font:800 11px/1 var(--ui);letter-spacing:.22em;text-transform:uppercase;color:var(--rose)}
+.front h1{font:400 clamp(38px,12vw,50px)/.98 var(--display);margin:0;text-wrap:balance}
+.front p{margin:0;font:400 21px/1.2 var(--hand);color:var(--rose)}
+.pics{position:relative;width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:7px 6px;transform:translateZ(26px);transform-style:preserve-3d}
+.pics *{backface-visibility:hidden}
+.pics img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border:3px solid #fff;border-radius:5px;box-shadow:0 4px 9px rgba(74,13,34,.32);background:#f6c9d1}
+.pics img:nth-child(odd){transform:rotate(-2.2deg)}
+.pics img:nth-child(even){transform:rotate(1.8deg)}
+.pics img:nth-child(3n){transform:rotate(3deg) translateY(2px)}
+.pics svg{position:absolute;left:24%;bottom:-36%;width:52%;height:auto}
+#cover>p{margin:0;color:#e9c3cc;font-size:14px;text-align:center}
+</style>
+<main id="cover">
+  <div class="stage" id="stage"><div class="tilt">
+    <div class="leaf under">Open me,<br>there is love inside</div>
+    <div class="leaf front">
+      <small>From all of us</small>
+      <div class="pics">
+        <img src="p1.jpg" alt="Birthday photo 1" width="270" height="360">
+        <img src="p2.jpg" alt="Birthday photo 2" width="270" height="360">
+        <img src="p3.jpg" alt="Birthday photo 3" width="270" height="360">
+        <img src="p4.jpg" alt="Birthday photo 4" width="270" height="360">
+        <img src="p5.jpg" alt="Birthday photo 5" width="270" height="360">
+        <img src="p6.jpg" alt="Birthday photo 6" width="270" height="360">
+        <img src="p7.jpg" alt="Birthday photo 7" width="270" height="360">
+        <img src="p8.jpg" alt="Birthday photo 8" width="270" height="360">
+        <!-- a family of hearts on one thread -->
+        <svg viewBox="0 0 260 150" role="img" aria-label="Five hearts of different sizes strung together like a family">
+        <path d="M8 40 Q70 96 130 62 T252 40" fill="none" stroke="#dcae56" stroke-width="1.6" stroke-linecap="round"/>
+        <g id="fam"></g>
+      </svg>
+      </div>
+      <div>
+        <h1>Happy Birthday</h1>
+        <p id="cover-to">with love from the family</p>
+      </div>
+    </div>
+  </div></div>
+  <button class="btn main" id="b-open">Open the card</button>
+  <p id="cover-count">Everyone in the family can sign inside.</p>
+</main>
+
+<style>
+#inside{height:100%;max-width:600px;margin:0 auto;padding:10px 12px 0;display:flex;flex-direction:column;overflow:hidden;animation:rise .5s both}
+@keyframes rise{from{transform:translateY(14px);opacity:.4}to{transform:none;opacity:1}}
+.sheet{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:var(--paper);color:var(--ink);border-radius:16px;padding:10px 12px 0;box-shadow:0 20px 50px rgba(0,0,0,.4);background-image:radial-gradient(circle at 12px 12px,rgba(200,35,79,.07) 2px,transparent 2.5px);background-size:26px 26px}
+.sheet header{flex:none;text-align:center;padding:0 4px 10px;border-bottom:1.5px dashed #e9b9c2}
+#scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 -12px;padding:12px 12px 18px}
+#count{margin:6px 0 0;color:var(--muted);font-size:14px;font-weight:700}
+.sheet header small{font:800 11px/1 var(--ui);letter-spacing:.22em;text-transform:uppercase;color:var(--rose)}
+.sheet h2{font:400 clamp(24px,7.4vw,34px)/1.05 var(--display);margin:0;display:inline;text-wrap:balance;overflow-wrap:anywhere}
+
+.scene{position:relative;height:clamp(120px,31dvh,270px);margin:0 -6px 4px;perspective:900px;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.fit{position:absolute;left:50%;top:76%;transform-style:preserve-3d}
+.rig{transform-style:preserve-3d;transform:rotateX(-16deg) rotateY(-20deg);animation:turn 7s ease-in-out infinite alternate}
+@keyframes turn{from{transform:rotateX(-16deg) rotateY(-22deg)}to{transform:rotateX(-16deg) rotateY(22deg)}}
+.rig>*{position:absolute}
+.floor{width:290px;height:180px;left:-145px;top:-90px;transform:rotateX(90deg);background:linear-gradient(#fbdfe3,#f3bcc6);border-radius:10px;box-shadow:inset 0 0 0 1px #fff,0 0 34px rgba(74,13,34,.4)}
+.back{width:290px;height:170px;left:-145px;top:-170px;transform:translateZ(-90px);background:linear-gradient(#fdeef0,#fbdfe3);border-radius:10px 10px 0 0;box-shadow:inset 0 0 0 1px #fff,inset 0 0 0 7px #fdeef0,inset 0 0 0 8.5px var(--gold);text-align:center;padding-top:20px;font:700 22px/1 var(--hand);color:var(--rose)}
+.pop{left:0;bottom:0;transform-origin:50% 100%;transform:translateX(-50%) translateZ(var(--z)) rotateX(0deg);transition:transform .9s cubic-bezier(.3,1.6,.5,1) calc(var(--i)*.13s)}
+.fold .pop{transform:translateX(-50%) translateZ(var(--z)) rotateX(89deg);transition:transform .25s}
+.pop svg{display:block;overflow:visible;filter:drop-shadow(0 3px 3px rgba(74,13,34,.25))}
+.ribbon{background:var(--rose);color:#fff;font:400 19px/1 var(--display);padding:9px 18px 10px;border-radius:6px;white-space:nowrap;max-width:270px;overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 10px rgba(74,13,34,.35);border:1.5px solid var(--gold)}
+.fl{animation:flick .45s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flick{from{transform:scale(1,.85) rotate(-4deg)}to{transform:scale(1,1.12) rotate(4deg)}}
+.bob{animation:bob 2.4s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+#b-to{width:36px;height:36px;border-radius:50%;vertical-align:middle;margin-left:4px;color:var(--rose);background:var(--blush);display:inline-grid;place-items:center}
+#state{flex:none;text-align:center;color:var(--muted);padding:14px 8px;margin:0}
+#notes{list-style:none;margin:0;padding:0 4px;display:flex;flex-direction:column;gap:12px}
+#notes li{flex:none;background:#fff;border-radius:12px;padding:10px 12px 8px;box-shadow:0 2px 0 #f1cdd4,0 6px 16px rgba(74,13,34,.1);border:1px solid #f6dfe3;display:flex;flex-direction:column;gap:4px;min-width:0}
+#notes li:nth-child(odd){transform:rotate(-.7deg)}
+#notes li:nth-child(even){transform:rotate(.6deg)}
+#notes .msg{margin:0;font-size:21px;line-height:1.32;white-space:pre-wrap;overflow-wrap:anywhere}
+#notes .by{margin:0;display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:21px;font-weight:700;overflow-wrap:anywhere;text-align:right}
+#notes .edit{margin-right:auto;min-height:36px;padding:0 12px;border-radius:99px;background:var(--blush);color:var(--rose);font:800 13px/1 var(--ui)}
+#dock{flex:none;display:flex;justify-content:center;gap:8px;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}
+#dock .btn{padding:0 16px;flex:0 1 auto}
+#dock .main{flex:1 1 auto;max-width:260px}
+</style>
+<main id="inside" hidden>
+  <section class="sheet">
+    <header>
+      <div class="scene" id="scene" aria-label="A 3D pop-up of hearts and a birthday cake. Drag sideways to turn it.">
+        <div class="fit" id="fit"><div class="rig" id="rig">
+          <div class="floor"></div>
+          <div class="back"></div>
+        </div></div>
+      </div>
+      <h2 id="title">Happy Birthday!</h2><button id="b-to" hidden aria-label="Add the birthday person's name"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></button>
+      <p id="count" role="status">Loading notes…</p>
+    </header>
+    <div id="scroll" tabindex="0" aria-label="Notes from the family, scrollable">
+    <p id="state" hidden></p>
+    <ul id="notes" aria-label="Notes from the family"></ul>
+    </div>
+  </section>
+  <div id="dock">
+    <button class="btn main" id="b-sign">Sign the card</button>
+    <button class="btn rose" id="b-encore" aria-label="Encore: shower of hearts">Encore ❤️</button>
+    <button class="btn soft" id="b-close">Close</button>
+  </div>
+</main>
+
+<style>
+#over{position:fixed;inset:0;z-index:10;background:rgba(40,6,18,.72);overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:14px 12px 24px}
+.panel{width:min(480px,100%);background:var(--paper);color:var(--ink);border-radius:18px;padding:20px 18px 18px;box-shadow:0 20px 60px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:14px}
+.panel h3{font:400 27px/1.1 var(--display);margin:0;text-wrap:balance}
+.panel p{margin:0;color:var(--muted);font-size:15px}
+.panel label{font-weight:800;font-size:14px;display:block;margin-bottom:6px}
+.panel input,.panel textarea{width:100%;font:500 18px/1.35 var(--ui);color:var(--ink);background:#fff;border:1.5px solid #e6c3ca;border-radius:12px;padding:12px 14px;margin:0}
+.panel textarea{font:400 21px/1.32 var(--hand);min-height:132px;resize:vertical;display:block}
+.who{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--blush);border-radius:12px;padding:8px 8px 8px 14px;font-weight:700;overflow-wrap:anywhere}
+.who button{min-height:36px;padding:0 12px;border-radius:99px;background:#fff;color:var(--rose);font-weight:800;font-size:13px;flex:none}
+.sig{font:700 22px/1.2 var(--hand);text-align:right;overflow-wrap:anywhere;margin:-4px 2px 0}
+.sig small{display:block;font:500 12px/1.3 var(--ui);color:var(--muted)}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:23px;border:2px solid transparent;background:#fff;box-shadow:0 0 0 1.5px #e6c3ca}
+.picks button.ink{background:var(--c)}
+.picks button.on{border-color:#fff;box-shadow:0 0 0 3px var(--rose)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{flex:1 1 120px}
+.row .del{flex:1 1 100%;color:var(--rose);font-weight:800;min-height:44px}
+#err{color:#a30f37;font-weight:700}
+.left{font-size:12px;color:var(--muted);text-align:right;margin-top:4px}
+</style>
+<div id="over" hidden role="dialog" aria-modal="true" aria-labelledby="p-h">
+  <form class="panel" id="panel" novalidate>
+    <h3 id="p-h"></h3>
+    <p id="p-sub"></p>
+
+    <div id="step-name">
+      <label for="f-name">Your name</label>
+      <input id="f-name" maxlength="30" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" placeholder="For example, Priya or Dadu">
+    </div>
+
+    <div id="step-msg">
+      <div class="who"><span id="who-name"></span><button type="button" id="b-rename">Change name</button></div>
+      <div style="margin-top:14px">
+        <label for="f-msg">Your message</label>
+        <textarea id="f-msg" maxlength="300" autocapitalize="sentences" placeholder="Write something from the heart…"></textarea>
+        <div class="left" id="left"></div>
+      </div>
+      <p class="sig" id="sig" aria-live="polite"></p>
+      <div style="margin-top:12px"><label id="l-emo">Sign off with</label><div class="picks" id="emos" role="group" aria-labelledby="l-emo"></div></div>
+      <div style="margin-top:12px"><label id="l-ink">Pen colour</label><div class="picks" id="inks" role="group" aria-labelledby="l-ink"></div></div>
+    </div>
+
+    <div id="step-to">
+      <label for="f-to">Who is the card for?</label>
+      <input id="f-to" maxlength="30" autocapitalize="words" enterkeyhint="done" placeholder="For example, Amma or Grandpa">
+    </div>
+
+    <p id="err" role="alert" hidden></p>
+    <div class="row">
+      <button type="button" class="btn line" id="b-cancel">Cancel</button>
+      <button type="submit" class="btn rose" id="b-go"></button>
+      <button type="button" class="del" id="b-del" hidden>Remove my note</button>
+    </div>
+  </form>
+</div>
+
+<style>
+#rain{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden;perspective:700px}
+#rain span{position:absolute;bottom:-60px;left:var(--x);font-size:var(--s);line-height:1;animation:up var(--d) var(--w) cubic-bezier(.3,.6,.4,1) both}
+#rain.still span{bottom:var(--y);animation:none}
+@keyframes up{0%{transform:translate(0,0) rotate(0) scale(.5);opacity:0}12%{opacity:1}80%{opacity:1}100%{transform:translate(var(--dx),-115vh) rotate(var(--r)) rotateY(var(--t)) scale(1.15);opacity:0}}
+#toast{position:fixed;z-index:30;left:50%;top:14px;transform:translateX(-50%);background:var(--paper);color:var(--ink);padding:11px 16px;border-radius:12px;max-width:calc(100% - 28px);font-size:15px;font-weight:700;box-shadow:0 8px 30px rgba(0,0,0,.5);text-align:center}
+</style>
+<div id="rain" aria-hidden="true"></div>
+<div id="toast" hidden role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var INKS=['#3a1320','#b3123f','#7a2e8e','#1f4e8c','#1d6b4f'];
+var INKN=['Plum black','Rose red','Violet','Blue','Green'];
+var EMO=['❤️','🥰','😘','💖','🤗','🎂'];
+var HANDS=[['Kalam',21],['Caveat',25],['Patrick Hand',22],['Indie Flower',21],['Shadows Into Light',23]];
+var LOVE=['❤️','💖','💕','💗','💞','💓','💝','🥰','😍','😘','🤗','💐','🎂','❤️','💖','❤️'];
+var $=function(i){return document.getElementById(i)};
+var S={open:false,panel:'',name:'',msg:'',ink:0,emo:0,editId:'',to:''};   // UI state, kept across reloads
+var notes=[],cardTo='',db=null,loaded=false,busy=false,mine=[];
+
+/* cover art: a family of hearts on one thread */
+(function(){
+  var H='M0 -6 C-9 -22 -30 -12 -30 6 C-30 24 -8 34 0 46 C8 34 30 24 30 6 C30 -12 9 -22 0 -6Z';
+  var fam=[[34,70,.62,'#c8234f',-8],[82,92,.92,'#a3123c',4],[136,84,.5,'#e8748f',-4],[178,70,.38,'#dcae56',6],[222,52,.8,'#c8234f',-6]];
+  var g=$('fam');
+  fam.forEach(function(f){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',H);p.setAttribute('fill',f[3]);p.setAttribute('transform','translate('+f[0]+' '+f[1]+') rotate('+f[4]+') scale('+f[2]+')');g.appendChild(p)});
+})();
+
+/* 3D pop-up inside the card */
+var HP='M0 -6 C-9 -22 -30 -12 -30 6 C-30 24 -8 34 0 46 C8 34 30 24 30 6 C30 -12 9 -22 0 -6Z';
+function el(n,a){var e=document.createElementNS('http://www.w3.org/2000/svg',n);for(var k in a)e.setAttribute(k,a[k]);return e}
+function heartsSvg(w,h,list,bob){
+  var s=el('svg',{viewBox:'0 0 '+w+' '+h,width:w,height:h});
+  list.forEach(function(f,i){
+    s.appendChild(el('line',{x1:f[0],y1:f[1]+40*f[2],x2:f[0],y2:h,stroke:'#dcae56','stroke-width':2.5,'stroke-linecap':'round'}));
+    var g=el('g',bob?{'class':'bob',style:'animation-delay:-'+(i*.7)+'s'}:{});
+    g.appendChild(el('path',{d:HP,fill:f[3],transform:'translate('+f[0]+' '+f[1]+') scale('+f[2]+')'}));
+    g.appendChild(el('path',{d:'M-19 -4 C-19 -10 -13 -13 -9 -11',fill:'none',stroke:'#fff','stroke-opacity':.6,'stroke-width':3,'stroke-linecap':'round',transform:'translate('+f[0]+' '+f[1]+') scale('+f[2]+')'}));
+    s.appendChild(g)});
+  return s;
+}
+function cakeSvg(){
+  var s=el('svg',{viewBox:'0 0 120 132',width:132,height:145});
+  [33,57,81].forEach(function(x,i){
+    s.appendChild(el('rect',{x:x,y:22,width:6,height:26,rx:2,fill:i===1?'#c8234f':'#dcae56'}));
+    s.appendChild(el('ellipse',{'class':'fl',cx:x+3,cy:13,rx:4,ry:8,fill:'#ffb637',style:'animation-delay:-'+(i*.17)+'s'}))});
+  s.appendChild(el('rect',{x:24,y:46,width:72,height:34,rx:8,fill:'#fff8f3',stroke:'#f1cdd4'}));
+  s.appendChild(el('path',{d:'M24 54 a8 8 0 0 1 8 -8 h56 a8 8 0 0 1 8 8 v6 q-9 12 -18 0 q-9 12 -18 0 q-9 12 -18 0 q-9 12 -18 0z',fill:'#e8748f'}));
+  s.appendChild(el('rect',{x:8,y:78,width:104,height:42,rx:10,fill:'#c8234f'}));
+  s.appendChild(el('path',{d:'M8 90 q13 14 26 0 q13 14 26 0 q13 14 26 0 q13 14 26 0 v-4 a10 10 0 0 0 -10 -10 h-84 a10 10 0 0 0 -10 10z',fill:'#fbdfe3'}));
+  [34,60,86].forEach(function(x){s.appendChild(el('path',{d:HP,fill:'#fff8f3',transform:'translate('+x+' 103) scale(.16)'}))});
+  s.appendChild(el('rect',{x:0,y:118,width:120,height:9,rx:4.5,fill:'#dcae56'}));
+  return s;
+}
+function pop(z,i,x,child){var d=document.createElement('div');d.className='pop';d.style.cssText='--z:'+z+'px;--i:'+i+';margin-left:'+x+'px';d.appendChild(child);$('rig').appendChild(d);return d}
+var ribbon=document.createElement('div');ribbon.className='ribbon';ribbon.textContent='We love you';
+pop(-54,0,0,heartsSvg(250,150,[[48,52,1,'#e8748f'],[125,29,1.25,'#c8234f'],[202,52,1,'#e8748f']],true));
+pop(-10,1,0,cakeSvg());
+pop(30,2,0,heartsSvg(270,84,[[22,34,.52,'#dcae56'],[66,48,.4,'#c8234f'],[204,48,.4,'#c8234f'],[248,34,.52,'#dcae56']],true));
+pop(64,3,0,ribbon);
+function fitScene(){var w=$('scene').clientWidth,h=$('scene').clientHeight;if(w)$('fit').style.transform='scale('+Math.min(1.1,w/340,h/262)+')'}
+function popUp(){var s=$('scene');s.classList.add('fold');void s.offsetWidth;setTimeout(function(){s.classList.remove('fold')},300)}
+(function(){ // drag sideways to turn; up and down still scrolls the page
+  var sc=$('scene'),rig=$('rig'),ry=0,sx=0,base=0,on=false;
+  sc.addEventListener('pointerdown',function(e){on=true;sx=e.clientX;base=ry});
+  sc.addEventListener('pointermove',function(e){if(!on)return;var dx=e.clientX-sx;if(Math.abs(dx)<5&&rig.style.animation!=='none')return;
+    rig.style.animation='none';ry=Math.max(-75,Math.min(75,base+dx*.55));rig.style.transform='rotateX(-16deg) rotateY('+ry+'deg)'});
+  ['pointerup','pointercancel','pointerleave'].forEach(function(t){sc.addEventListener(t,function(){on=false})});
+})();
+
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+try{mine=JSON.parse(ls('fc_mine')||'[]');if(!Array.isArray(mine))mine=[]}catch(e){mine=[]}
+function clip(v,n){return (typeof v==='string'?v:'').replace(/\s+$/,'').slice(0,n)}
+function idx(v,arr){v=v|0;return v>=0&&v<arr.length?v:0}
+function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)}
+var toastT;function toast(t){var e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){e.hidden=true},3800)}
+
+/* hearts and love emojis */
+function encore(n){
+  var r=$('rain'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  r.classList.toggle('still',still);n=still?Math.min(n,18):n;
+  var made=[];
+  for(var i=0;i<n;i++){var s=document.createElement('span');s.textContent=LOVE[(Math.random()*LOVE.length)|0];
+    s.style.cssText='--x:'+(Math.random()*94)+'%;--s:'+(22+Math.random()*30)+'px;--d:'+(2.4+Math.random()*2.2)+'s;--w:'+(Math.random()*1.3)+'s;--dx:'+(Math.random()*120-60)+'px;--r:'+(Math.random()*70-35)+'deg;--t:'+(Math.random()*1080-540)+'deg;--y:'+(8+Math.random()*80)+'%';
+    r.appendChild(s);made.push(s)}
+  setTimeout(function(){made.forEach(function(s){s.remove()})},still?1800:6200);
+}
+
+/* views */
+function show(){
+  $('cover').hidden=S.open;$('inside').hidden=!S.open;if(S.open){fitScene();popUp();paginate()}
+  $('stage').classList.remove('opening');
+  renderHead();renderPanel();
+}
+function openCard(){
+  $('stage').classList.add('opening');$('b-open').disabled=true;
+  setTimeout(function(){S.open=true;$('b-open').disabled=false;show();scrollTo(0,0);encore(34)},
+    matchMedia('(prefers-reduced-motion:reduce)').matches?0:760);
+}
+function renderHead(){
+  var to=cardTo;
+  $('title').textContent=to?'Happy Birthday, '+to+'!':'Happy Birthday!';
+  $('cover-to').textContent=to?'to our dear '+to:'with love from the family';
+  ribbon.textContent=to?'We love you, '+to:'We love you';
+  var n=notes.length;
+  $('cover-count').textContent=loaded&&n?(n===1?'1 person has':n+' people have')+' signed so far.':'Everyone in the family can sign inside.';
+  $('b-to').hidden=!db;$('b-to').setAttribute('aria-label',to?'Change the birthday person\'s name':'Add the birthday person\'s name');pageInfo();
+}
+var stateMsg='';
+function noteEl(n,f){
+  var li=document.createElement('li'),hand=HANDS[hash(n.name)%HANDS.length],px=Math.round(hand[1]*Math.abs(f))+'px';
+  li.style.color=INKS[n.ink];li.style.fontFamily='"'+hand[0]+'",var(--hand)';
+  var m=document.createElement('p');m.className='msg';m.style.fontSize=px;m.textContent=n.msg;
+  var by=document.createElement('p');by.className='by';by.style.fontSize=px;
+  if(mine.indexOf(n.id)>=0){var e=document.createElement('button');e.className='edit';e.textContent='Edit';e.setAttribute('aria-label','Edit your note');e.onclick=function(){startSign(n)};by.appendChild(e)}
+  var sp=document.createElement('span');sp.textContent='— '+n.name+' '+EMO[n.emo];by.appendChild(sp);
+  if(f<0){li.style.maxHeight='100%';li.style.overflow='auto'}
+  li.appendChild(m);li.appendChild(by);return li;
+}
+function paginate(){
+  var ul=$('notes'),st=$('state');
+  st.hidden=notes.length>0;st.textContent=notes.length?'':stateMsg||(loaded?'No notes yet. Be the first to sign.':'');
+  ul.textContent='';notes.forEach(function(n){ul.appendChild(noteEl(n,1))});pageInfo();
+}
+function pageInfo(){var n=notes.length;$('count').textContent=!loaded?'Loading notes…':!n?'Signed with love by the whole family':(n===1?'1 note':n+' notes')+' from the family'}
+function renderNotes(){paginate();renderHead()}
+
+/* panel: name step, message step, or birthday person's name */
+function renderPanel(){
+  var p=S.panel;$('over').hidden=!p;if(!p)return;
+  $('step-name').hidden=p!=='name';$('step-msg').hidden=p!=='msg';$('step-to').hidden=p!=='to';
+  $('err').hidden=true;$('b-del').hidden=!(p==='msg'&&S.editId);$('b-del').textContent='Remove my note';
+  if(p==='name'){$('p-h').textContent='First, your name';$('p-sub').textContent='It goes under your message automatically, so everyone knows who it is from.';$('b-go').textContent='Continue';$('f-name').value=S.name}
+  if(p==='msg'){$('p-h').textContent=S.editId?'Edit your note':'Write your note';$('p-sub').textContent='Everyone who opens the card will see it.';$('b-go').textContent=S.editId?'Save changes':'Sign the card';
+    $('who-name').textContent='Signing as '+S.name;$('f-msg').value=S.msg;picks();sig()}
+  if(p==='to'){$('p-h').textContent='Who is the birthday for?';$('p-sub').textContent='Their name appears on the cover and at the top of the card.';$('b-go').textContent='Save name';$('f-to').value=S.to}
+  go();
+}
+function go(){var p=S.panel;$('b-go').disabled=busy||(p==='name'&&!S.name.trim())||(p==='msg'&&!S.msg.trim())}
+function sig(){
+  var s=$('sig');s.textContent='— '+S.name+' '+EMO[S.emo];s.style.color=INKS[S.ink];$('f-msg').style.color=INKS[S.ink];
+  var sm=document.createElement('small');sm.textContent='Added to your note automatically';s.appendChild(sm);
+  $('left').textContent=(300-S.msg.length)+' characters left';
+}
+function picks(){
+  var e=$('emos'),k=$('inks');e.textContent='';k.textContent='';
+  EMO.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.textContent=x;b.className=i===S.emo?'on':'';b.setAttribute('aria-pressed',i===S.emo);b.onclick=function(){S.emo=i;picks();sig()};e.appendChild(b)});
+  INKS.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.className='ink'+(i===S.ink?' on':'');b.style.setProperty('--c',x);b.setAttribute('aria-label',INKN[i]);b.setAttribute('aria-pressed',i===S.ink);b.onclick=function(){S.ink=i;picks();sig()};k.appendChild(b)});
+}
+function startSign(n){
+  if(n){S.editId=n.id;S.name=n.name;S.msg=n.msg;S.ink=n.ink;S.emo=n.emo;S.panel='msg'}
+  else{S.editId='';S.msg='';if(!S.name)S.name=ls('fc_name')||'';S.panel=S.name.trim()?'msg':'name'}
+  renderPanel();focusSoon(S.panel==='name'?'f-name':'f-msg');
+}
+function focusSoon(id){setTimeout(function(){var e=$(id);if(e&&!$('over').hidden){e.focus();$('over').scrollTop=0}},60)}
+function closePanel(){S.panel='';S.editId='';renderPanel()}
+function fail(t){var e=$('err');e.textContent=t;e.hidden=false}
+var NOSAVE="Couldn't save. You need to be signed in to Claude, and the card's owner needs to share it with you with edit access. Your words are still here.";
+
+function submit(ev){
+  ev.preventDefault();if(busy)return;var p=S.panel;
+  if(p==='name'){S.name=clip(S.name.trim(),30);if(!S.name)return;ls('fc_name',S.name);S.panel='msg';renderPanel();focusSoon('f-msg');return}
+  if(!db){fail(NOSAVE);return}
+  var job;
+  if(p==='msg'){
+    var msg=clip(S.msg,300).trim();if(!msg)return;
+    var id=S.editId||('n'+Date.now().toString(36)+Math.random().toString(36).slice(2,8));
+    var old=notes.filter(function(n){return n.id===id})[0];
+    var doc={id:id,name:clip(S.name.trim(),30),msg:msg,ink:S.ink,emo:S.emo,at:old?old.at:Date.now()};
+    job=db.doc('notes/'+id).set(doc).then(function(){
+      if(mine.indexOf(id)<0){mine.push(id);ls('fc_mine',JSON.stringify(mine))}
+      var was=!!S.editId;S.msg='';closePanel();upsert(doc);if(!was){var sh=$('scroll');sh.scrollTop=sh.scrollHeight}toast(was?'Your note is updated.':'Thank you, '+doc.name+'! Your note is on the card.');encore(was?10:26);
+    });
+  }else if(p==='to'){
+    var to=clip(S.to.trim(),30);
+    job=db.doc('card/main').set({to:to}).then(function(){cardTo=to;closePanel();renderHead()});
+  }else return;
+  busy=true;go();
+  job.catch(function(){fail(NOSAVE)}).then(function(){busy=false;go()});
+}
+function upsert(d){var i=-1;notes.forEach(function(n,k){if(n.id===d.id)i=k});if(i<0)notes.push(d);else notes[i]=d;renderNotes()}
+var delArmed=0;
+function del(){
+  if(Date.now()-delArmed>4000){delArmed=Date.now();$('b-del').textContent='Tap again to remove it for everyone';return}
+  if(!db||busy)return;var id=S.editId;busy=true;go();
+  db.doc('notes/'+id).delete().then(function(){notes=notes.filter(function(n){return n.id!==id});S.msg='';closePanel();renderNotes();toast('Your note was removed.')})
+    .catch(function(){fail("Couldn't remove the note. Check your connection and try again.")}).then(function(){busy=false;go()});
+}
+
+/* shared notes */
+function clean(d,id){
+  d=d||{};var name=clip(d.name,30).trim(),msg=clip(d.msg,300);
+  if(!name||!msg)return null;
+  return {id:clip(d.id,40)||id,name:name,msg:msg,ink:idx(d.ink,INKS),emo:idx(d.emo,EMO),at:+d.at||0};
+}
+function connect(){
+  var timer=setTimeout(function(){if(!loaded){loaded=true;stateMsg="Notes are taking a while to load. Check your connection.";renderNotes()}},10000);
+  var use=window.claude&&window.claude.use?window.claude.use('db'):Promise.resolve(null);
+  Promise.resolve(use).catch(function(){return null}).then(function(d){
+    db=d;
+    if(!db){clearTimeout(timer);loaded=true;stateMsg='Notes cannot load here. Sign in to Claude to read and sign the card.';renderNotes();return}
+    renderHead();
+    db.collection('notes').onSnapshot(function(snap){
+      clearTimeout(timer);loaded=true;stateMsg='';var out=[];
+      (snap.docs||[]).forEach(function(s){var n=clean(s.data(),s.id);if(n)out.push(n)});
+      out.sort(function(a,b){return a.at-b.at});notes=out;renderNotes();
+    },function(){clearTimeout(timer);loaded=true;stateMsg='Notes could not load. Sign in to Claude, or ask the owner to share the card with you.';renderNotes()});
+    db.doc('card/main').onSnapshot(function(s){if(s&&s.exists){cardTo=clip((s.data()||{}).to,30).trim();renderHead()}},function(){});
+  });
+}
+
+/* wiring */
+var rsT;addEventListener('resize',function(){clearTimeout(rsT);rsT=setTimeout(fitScene,120)});
+$('b-open').onclick=openCard;
+$('b-close').onclick=function(){S.open=false;show()};
+$('b-encore').onclick=function(){popUp();encore(44)};
+$('b-sign').onclick=function(){startSign(null)};
+$('b-to').onclick=function(){S.to=cardTo;S.panel='to';renderPanel();focusSoon('f-to')};
+$('b-cancel').onclick=closePanel;
+$('b-rename').onclick=function(){S.panel='name';renderPanel();focusSoon('f-name')};
+$('b-del').onclick=del;
+$('panel').addEventListener('submit',submit);
+$('f-name').addEventListener('input',function(){S.name=this.value;go()});
+$('f-msg').addEventListener('input',function(){S.msg=this.value;sig();go()});
+$('f-to').addEventListener('input',function(){S.to=this.value});
+$('f-name').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();submit(e)}});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&S.panel)closePanel()});
+addEventListener('claude:export',function(e){try{e.detail.setRows('#notes',notes.map(function(n){return {Name:n.name,Message:n.msg}}))}catch(x){}});
+
+function start(d){
+  if(d&&typeof d==='object'){['open','panel','name','msg','ink','emo','editId','to'].forEach(function(k){if(k in d&&typeof d[k]===typeof S[k])S[k]=d[k]});
+    S.ink=idx(S.ink,INKS);S.emo=idx(S.emo,EMO);if(['','name','msg','to'].indexOf(S.panel)<0)S.panel=''}
+  show();renderNotes();connect();
+}
+var hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(function(){return S});
+if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
+})();
+</script>
+</body>
+</html>
