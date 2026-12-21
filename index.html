@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Family birthday card</title>
-<meta name="claude:search" content="A shared birthday card with a love and family theme that a whole family signs together from their phones. A burgundy and gold-foil cover shows eight photos in an arched frame; inside, a 3D pop-up with a cake whose candles can be blown out for a wish stays fixed above a scrolling list of notes. Each person enters their name, and it is added under their note automatically. An Encore button sends up hearts and love emojis. Also called a group card, e-card or greeting card.">
+<title>Happy Birthday, Akshata</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&family=Kalam:wght@400;700&family=Caveat:wght@500;700&family=Patrick+Hand&family=Indie+Flower&family=Shadows+Into+Light&display=swap">
 <style>
 /* Plan: an evening celebration. A burgundy, gold-foil card floating in a night of soft lights; it opens onto ivory paper.
@@ -222,6 +221,38 @@ button:disabled{opacity:.45;cursor:default}
 <div id="toast" hidden role="status"></div>
 
 <script>
+/* Notes are stored in Firebase (Firestore). This adapter exposes the small interface the card uses. */
+window.claude={use:function(n){return n==='db'?window.__dbReady:Promise.resolve(null)}};
+window.__dbReady=new Promise(function(r){window.__dbResolve=r});
+</script>
+<script type="module">
+const cfg={
+  apiKey:"AIzaSyDfR9inBjWPD71Q_B_zWPgsDUWHsbXvW4c",
+  authDomain:"akshata-bday.firebaseapp.com",
+  projectId:"akshata-bday",
+  storageBucket:"akshata-bday.firebasestorage.app",
+  messagingSenderId:"22421674823",
+  appId:"1:22421674823:web:bd551a957b90af8e380a62"
+};
+const V="https://www.gstatic.com/firebasejs/10.12.2/";
+try{
+  const [{initializeApp},{getAuth,signInAnonymously},{getFirestore,collection,doc,onSnapshot,setDoc,deleteDoc}]=await Promise.all([
+    import(V+"firebase-app.js"),import(V+"firebase-auth.js"),import(V+"firebase-firestore.js")]);
+  const app=initializeApp(cfg),fs=getFirestore(app),auth=getAuth(app);
+  let who=null;   // each phone signs in anonymously, so a note can only be changed by the phone that wrote it
+  const uid=()=>who||(who=signInAnonymously(auth).then(c=>c.user.uid).catch(e=>{who=null;throw e}));
+  window.__dbResolve({
+    collection:p=>({onSnapshot:(cb,err)=>onSnapshot(collection(fs,p),s=>cb({docs:s.docs.map(d=>({id:d.id,data:()=>d.data()}))}),err)}),
+    doc:p=>({
+      set:async o=>setDoc(doc(fs,p),{...o,uid:await uid()}),
+      delete:async()=>{await uid();return deleteDoc(doc(fs,p))},
+      onSnapshot:()=>{}
+    })
+  });
+}catch(e){console.error(e);window.__dbResolve(null)}
+</script>
+
+<script>
 (function(){
 "use strict";
 var INKS=['#3a1320','#b3123f','#7a2e8e','#1f4e8c','#1d6b4f'];
@@ -232,7 +263,7 @@ var LOVE=['❤️','💖','💕','💗','💞','💓','💝','🥰','😍','😘
 var $=function(i){return document.getElementById(i)};
 var STILL=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var S={open:false,panel:'',name:'',msg:'',ink:0,emo:0,editId:'',to:''};   // UI state, kept across reloads
-var notes=[],cardTo='',db=null,loaded=false,busy=false,mine=[],stateMsg='';
+var notes=[],cardTo='Akshata',db=null,loaded=false,busy=false,mine=[],stateMsg='';
 
 /* night sky of soft drifting lights */
 (function(){
@@ -355,7 +386,7 @@ function renderHead(){
   ribbon.textContent=to?'We love you, '+to:'We love you';
   var n=notes.length;
   $('cover-count').textContent=loaded&&n?(n===1?'1 person has':n+' people have')+' signed so far.':'Everyone in the family can sign inside.';
-  $('b-to').hidden=!db;$('b-to').textContent=to?'Edit name':'Add name';$('b-to').setAttribute('aria-label',to?'Change the birthday person\'s name':'Add the birthday person\'s name');
+  $('b-to').hidden=true;$('b-to').textContent=to?'Edit name':'Add name';$('b-to').setAttribute('aria-label',to?'Change the birthday person\'s name':'Add the birthday person\'s name');
   $('count').textContent=!loaded?'Loading notes…':!n?'Signed with love by the whole family':(n===1?'1 note':n+' notes')+' from the family';
 }
 function noteEl(n){
@@ -404,7 +435,7 @@ function startSign(n){
 function focusSoon(id){setTimeout(function(){var e=$(id);if(e&&!$('over').hidden){e.focus();$('over').scrollTop=0}},60)}
 function closePanel(){S.panel='';S.editId='';renderPanel()}
 function fail(t){var e=$('err');e.textContent=t;e.hidden=false}
-var NOSAVE="Couldn't save. You need to be signed in to Claude, and the card's owner needs to share it with you with edit access. Your words are still here.";
+var NOSAVE="Couldn't save your note. Check your connection and try again. Your words are still here.";
 
 function submit(ev){
   ev.preventDefault();if(busy)return;var p=S.panel;
@@ -421,9 +452,6 @@ function submit(ev){
       var was=!!S.editId;S.msg='';closePanel();upsert(doc);if(!was){var sh=$('scroll');sh.scrollTop=sh.scrollHeight}
       toast(was?'Your note is updated.':'Thank you, '+doc.name+'. Your note is on the card.');encore(was?10:26);
     });
-  }else if(p==='to'){
-    var to=clip(S.to.trim(),30);
-    job=db.doc('card/main').set({to:to}).then(function(){cardTo=to;closePanel();renderHead()});
   }else return;
   busy=true;go();
   job.catch(function(){fail(NOSAVE)}).then(function(){busy=false;go()});
@@ -448,13 +476,13 @@ function connect(){
   var use=window.claude&&window.claude.use?window.claude.use('db'):Promise.resolve(null);
   Promise.resolve(use).catch(function(){return null}).then(function(d){
     db=d;
-    if(!db){clearTimeout(timer);loaded=true;stateMsg='Notes cannot load here. Sign in to Claude to read and sign the card.';renderNotes();return}
+    if(!db){clearTimeout(timer);loaded=true;stateMsg='Notes could not load. Check your connection and reload the page.';renderNotes();return}
     renderHead();
     db.collection('notes').onSnapshot(function(snap){
       clearTimeout(timer);loaded=true;stateMsg='';var out=[];
       (snap.docs||[]).forEach(function(s){var n=clean(s.data(),s.id);if(n)out.push(n)});
       out.sort(function(a,b){return a.at-b.at});notes=out;renderNotes();
-    },function(){clearTimeout(timer);loaded=true;stateMsg='Notes could not load. Sign in to Claude, or ask the owner to share the card with you.';renderNotes()});
+    },function(){clearTimeout(timer);loaded=true;stateMsg='Notes could not load. Reload the page in a minute.';renderNotes()});
     db.doc('card/main').onSnapshot(function(s){if(s&&s.exists){cardTo=clip((s.data()||{}).to,30).trim();renderHead()}},function(){});
   });
 }
